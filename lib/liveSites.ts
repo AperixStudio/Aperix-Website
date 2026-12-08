@@ -240,5 +240,9 @@ export function caseStudyId(name: string) {
     .replace(/^-|-$/g, "");
 }
 
+export function siteByCaseStudyId(id: string) {
+  return LIVE_SITES.find((site) => caseStudyId(site.name) === id);
+}
+
 /** Work carousels. Rhino's Walk stays in the catalogue, paused out of rotation for now. */
 export const CAROUSEL_SITES = LIVE_SITES.filter((site) => site.name !== "Rhino's Walk");

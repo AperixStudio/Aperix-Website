@@ -224,8 +224,14 @@
   padding-bottom: 0.95rem;
 }
 
-.work-index__live {
+.work-index__live-links {
   grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+
+.work-index__live {
   justify-self: start;
   font-family: var(--font-display), sans-serif;
   font-size: clamp(0.92rem, 1.25vw, 1.02rem);
@@ -408,7 +414,7 @@
   }
 
   .work-index__body,
-  .work-index__live {
+  .work-index__live-links {
     grid-column: 3;
     grid-row: 1;
   }
@@ -425,7 +431,7 @@
   }
 
   .work-index__body,
-  .work-index__live {
+  .work-index__live-links {
     grid-column: 1;
   }
 }

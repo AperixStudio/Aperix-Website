@@ -200,7 +200,12 @@ function WorkProject({
       <div className="work-index__reveal">
         <div className="work-index__reveal-clip" inert={open ? undefined : true}>
           <div className="work-index__live-line">
-            <LiveLink href={site.href} />
+            <div className="work-index__live-links">
+              <LiveLink href={site.href} />
+              <Link className="work-index__live" href={`/our-work/${id}`}>
+                Read the case study
+              </Link>
+            </div>
           </div>
           <div
             className="work-index__rail"
