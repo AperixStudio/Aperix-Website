@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import TrackedContactLink from "@/components/analytics/TrackedContactLink";
 import HashLink from "@/components/agency/HashLink";
 import ReceptionistMascot from "@/components/agency/ReceptionistMascot";
@@ -56,9 +56,27 @@ export default function ServicesIndex() {
   const [activeId, setActiveId] = useState(STUDIO_SERVICES[0].id);
   const [funnel, setFunnel] = useState<Funnel | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const fromDeck = useRef(false);
+  const lockingDeck = useRef(false);
+  const touchStart = useRef({ x: 0, y: 0 });
   const active = STUDIO_SERVICES.find((service) => service.id === activeId) ?? STUDIO_SERVICES[0];
   const activeIndex = STUDIO_SERVICES.findIndex((service) => service.id === active.id);
+
+  const mobileDeck = () => window.matchMedia("(max-width: 799px)").matches;
+
+  const centerDeck = (index: number, behavior: ScrollBehavior) => {
+    const nav = navRef.current;
+    const row = rowRefs.current[index];
+    if (!nav || !row || !mobileDeck()) return;
+    const left = row.offsetLeft - (nav.clientWidth - row.offsetWidth) / 2;
+    lockingDeck.current = true;
+    nav.scrollTo({ left, behavior });
+    window.setTimeout(() => {
+      lockingDeck.current = false;
+    }, behavior === "smooth" ? 480 : 40);
+  };
 
   useLayoutEffect(() => {
     const board = boardRef.current;
@@ -83,6 +101,55 @@ export default function ServicesIndex() {
     return () => observer.disconnect();
   }, [activeIndex]);
 
+  useEffect(() => {
+    if (fromDeck.current) {
+      fromDeck.current = false;
+      return;
+    }
+    centerDeck(activeIndex, "smooth");
+  }, [activeIndex]);
+
+  const onDeckScroll = () => {
+    const nav = navRef.current;
+    if (!nav || !mobileDeck() || lockingDeck.current) return;
+    const center = nav.scrollLeft + nav.clientWidth / 2;
+    let best = 0;
+    let bestDist = Number.POSITIVE_INFINITY;
+    rowRefs.current.forEach((row, index) => {
+      if (!row) return;
+      const mid = row.offsetLeft + row.offsetWidth / 2;
+      const dist = Math.abs(mid - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = index;
+      }
+    });
+    const next = STUDIO_SERVICES[best];
+    if (!next || next.id === activeId) return;
+    fromDeck.current = true;
+    setActiveId(next.id);
+  };
+
+  const swipeTo = (direction: number) => {
+    const next = activeIndex + direction;
+    if (next < 0 || next >= STUDIO_SERVICES.length) return;
+    setActiveId(STUDIO_SERVICES[next].id);
+  };
+
+  const onPanelTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.changedTouches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onPanelTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    if (!mobileDeck()) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - touchStart.current.x;
+    const dy = touch.clientY - touchStart.current.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+    swipeTo(dx < 0 ? 1 : -1);
+  };
+
   return (
     <div className="services-index services-stage">
       <header className="services-index__intro">
@@ -98,7 +165,13 @@ export default function ServicesIndex() {
       </header>
 
       <div className="services-stage__board" ref={boardRef}>
-        <div className="services-stage__nav" role="tablist" aria-label="Services">
+        <div
+          className="services-stage__nav"
+          role="tablist"
+          aria-label="Services"
+          ref={navRef}
+          onScroll={onDeckScroll}
+        >
           {STUDIO_SERVICES.map((service, index) => {
             const selected = service.id === active.id;
             return (
@@ -138,6 +211,8 @@ export default function ServicesIndex() {
           id="service-panel"
           aria-labelledby={`service-tab-${active.id}`}
           key={active.id}
+          onTouchStart={onPanelTouchStart}
+          onTouchEnd={onPanelTouchEnd}
         >
           <p className="services-stage__summary">{active.summary}</p>
           {active.covers.length > 0 ? (
@@ -190,6 +265,11 @@ export default function ServicesIndex() {
               ))}
             </p>
           ) : null}
+        </div>
+        <div className="services-stage__dots" aria-hidden="true">
+          {STUDIO_SERVICES.map((service, index) => (
+            <span key={service.id} className={index === activeIndex ? "is-active" : undefined} />
+          ))}
         </div>
       </div>
 
