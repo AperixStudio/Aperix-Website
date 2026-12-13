@@ -238,6 +238,13 @@ h6 {
   font-weight: 600;
 }
 
+/* The missing-page screen has to stay on screen. The intro hide is an inline
+   opacity, which would otherwise cover this route after the first paint. */
+#aperix-page:has([data-not-found]) {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
 /* The reduced-motion half of this query was dropped by product
    decision; the coarse-pointer defaults below are unrelated to
    motion preference and must stay. */

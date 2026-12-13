@@ -99,7 +99,11 @@ export default function IntroScreenSimple() {
   // Hide the page logo before first paint so it cannot ghost through the
   // overlay while the intro copy is still assembling or flying.
   useLayoutEffect(() => {
-    if (introHasPlayed || window.location.pathname.startsWith("/dev")) {
+    if (
+      introHasPlayed ||
+      window.location.pathname.startsWith("/dev") ||
+      document.querySelector("[data-not-found]")
+    ) {
       showPageLogo();
       return;
     }
@@ -148,7 +152,16 @@ export default function IntroScreenSimple() {
 
   // ── Phase sequencer: morph, then fly, then settle ──────────────
   useEffect(() => {
-    if (introHasPlayed) { releaseIntroGate(); showPageLogo(); return; }
+    if (introHasPlayed || document.querySelector("[data-not-found]")) {
+      // Dismiss the overlay too. Returning early used to leave the dark
+      // intro frame mounted, which covered the 404 after it had flashed in.
+      if (!introHasPlayed) markIntroDone();
+      releaseIntroGate();
+      showPageLogo();
+      setPhase("textFading");
+      setLogoOn(false);
+      return;
+    }
     if (window.location.pathname.startsWith("/dev")) {
       markIntroDone(); releaseIntroGate(); showPageLogo(); return;
     }

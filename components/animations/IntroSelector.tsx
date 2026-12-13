@@ -17,5 +17,11 @@ export default function IntroSelector() {
     return <IntroScreen />;
   }
 
+  // /zoned is the App Store privacy and support pair. The text has to be
+  // on screen immediately, with no studio intro in front of it.
+  if (pathname.startsWith("/zoned")) {
+    return null;
+  }
+
   return <IntroScreenSimple />;
 }
