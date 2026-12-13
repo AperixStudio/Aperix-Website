@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import BackPill from "@/components/agency/BackPill";
 import "./ServiceDetail.css";
 
 export type ServiceDetailSection = {
@@ -21,6 +22,7 @@ export default function ServiceDetail({
 }) {
   return (
     <article className="offer">
+      <BackPill href="/services" />
       <header className="offer__hero">
         <p className="offer__kicker">Offer</p>
         <h1 className="offer__title">{title}</h1>

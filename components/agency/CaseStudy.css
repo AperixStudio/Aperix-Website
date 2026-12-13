@@ -1,0 +1,163 @@
+.case-study {
+  position: relative;
+  z-index: 2;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding:
+    clamp(7.5rem, 16vh, 10rem)
+    clamp(1.25rem, 5vw, 4.5rem)
+    clamp(4rem, 8vh, 6rem);
+}
+
+.case-study__live,
+.case-study__next a {
+  color: #ffffff;
+  text-decoration-line: underline;
+  text-decoration-color: rgba(186, 230, 253, 0.55);
+  text-underline-offset: 0.18em;
+}
+
+.case-study__live:hover,
+.case-study__next a:hover {
+  text-decoration-color: rgba(186, 230, 253, 0.95);
+}
+
+.case-study__live:focus-visible,
+.case-study__next a:focus-visible {
+  outline: 1px solid rgba(14, 165, 233, 0.7);
+  outline-offset: 3px;
+}
+
+.case-study__intro {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.case-study__eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.58);
+}
+
+.case-study__title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.case-study__intro-copy p,
+.case-study__chapters p,
+.case-study__notes p,
+.case-study__proof p,
+.case-study__next {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.case-study__meta {
+  margin-top: 0.85rem;
+  color: rgba(186, 230, 253, 0.72);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+}
+
+.case-study__hero,
+.case-study__chapters img {
+  display: block;
+  width: 100%;
+  border-radius: 1.15rem;
+  object-fit: cover;
+  background: rgba(16, 12, 10, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.case-study__hero {
+  aspect-ratio: 16 / 8;
+  margin-bottom: 1.25rem;
+}
+
+.case-study__actions {
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.case-study__chapters {
+  display: grid;
+  gap: clamp(2.5rem, 7vh, 4.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study__chapters h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.8);
+}
+
+.case-study__chapters img {
+  aspect-ratio: 16 / 8;
+  margin-top: 1.15rem;
+}
+
+.case-study__notes {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  max-width: 42rem;
+}
+
+.case-study__scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.15rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study__scope li,
+.case-study__proof p:first-child {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.72);
+}
+
+.case-study__proof {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 800px) {
+  .case-study__intro {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: end;
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .case-study__proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}

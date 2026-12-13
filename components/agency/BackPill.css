@@ -1,0 +1,57 @@
+.back-pill {
+  --back-arrow: 16px;
+  --back-gap: 0.65rem;
+  position: fixed;
+  z-index: 210;
+  top: 1.15rem;
+  left: max(1.15rem, env(safe-area-inset-left));
+  display: inline-flex;
+  align-items: center;
+  height: 3.35rem;
+  padding: 0 0.15rem 0 1.05rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111111;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.back-pill__slide {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--back-gap);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.back-pill svg {
+  display: block;
+  width: var(--back-arrow);
+  height: var(--back-arrow);
+  flex: 0 0 auto;
+}
+
+.back-pill__slide svg:last-child {
+  margin-right: calc(-1 * (var(--back-arrow) + var(--back-gap) + 0.15rem));
+}
+
+.back-pill:hover .back-pill__slide,
+.back-pill:focus-visible .back-pill__slide {
+  transform: translateX(calc(-1 * (var(--back-arrow) + var(--back-gap) + 8px)));
+}
+
+.back-pill:focus-visible {
+  outline: 2px solid rgba(14, 165, 233, 0.85);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-pill__slide {
+    transition: none;
+  }
+}
